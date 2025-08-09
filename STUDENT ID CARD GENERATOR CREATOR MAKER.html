@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student ID Card Maker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card-maker-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .form-container {
+            flex: 1;
+            min-width: 400px;
+            max-width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .preview-container {
+            flex: 1;
+            min-width: 400px;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .id-card {
+            width: 85.6mm;
+            height: 54mm;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 5px;
+            padding: 8px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        .id-card::before {
+            content: "SCHOOL";
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            font-size: 60px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.05);
+            transform: rotate(-15deg);
+            z-index: 1;
+        }
+        
+        .id-card-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .id-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .school-logo-name {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 3px;
+        }
+        
+        .school-logo {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e3c72;
+            font-size: 18px;
+            font-weight: bold;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .school-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .school-info {
+            flex-grow: 1;
+            text-align: center;
+            padding: 0 5px;
+        }
+        
+        .school-name {
+            font-size: 10pt;
+            font-weight: bold;
+            line-height: 1.1;
+            margin-bottom: 2px;
+        }
+        
+        .school-address {
+            font-size: 7pt;
+            line-height: 1.1;
+        }
+        
+        .id-body {
+            display: flex;
+            flex-grow: 1;
+        }
+        
+        .id-left {
+            width: 30%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-right: 8px;
+        }
+        
+        .student-photo {
+            width: 25mm;
+            height: 25mm;
+            border-radius: 5px;
+            background-color: #f0f0f0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+        
+        .student-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .id-right {
+            width: 70%;
+            padding-left: 8px;
+            border-left: 1px dashed rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .student-name {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .student-details {
+            font-size: 7pt;
+            margin-bottom: 2px;
+            display: flex;
+        }
+        
+        .detail-label {
+            min-width: 40px;
+            font-weight: bold;
+        }
+        
+        .signature-container {
+            margin-top: auto;
+            border-top: 1px dashed rgba(255, 255, 255, 0.3);
+            padding-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .signature-placeholder {
+            width: 45px;
+            height: 18px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .signature-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .hm-text {
+            font-size: 6pt;
+            text-align: right;
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background-color: #1e3c72;
+            border-color: #1e3c72;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2a5298;
+            border-color: #2a5298;
+        }
+        
+        .download-btn {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 10px;
+        }
+        
+        .photo-upload, .signature-upload, .logo-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        
+        .photo-upload-btn, .signature-upload-btn, .logo-upload-btn {
+            border: 1px dashed #ccc;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .photo-upload input[type="file"], 
+        .signature-upload input[type="file"],
+        .logo-upload input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .preview-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .school-info-display {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .school-info-item {
+            margin-bottom: 5px;
+        }
+        
+        .school-info-label {
+            font-weight: bold;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .id-card, .id-card * {
+                visibility: visible;
+            }
+            .id-card {
+                position: absolute;
+                left: 0;
+                top: 0;
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">Student ID Card Maker</h1>
+        
+        <div class="card-maker-container">
+            <div class="form-container">
+                <h3 class="form-title">Student Information</h3>
+                
+                <div class="school-info-display">
+                    <div class="school-info-item">
+                        <span class="school-info-label">School Name:</span>
+                        <span>Habra High School (H.S.)</span>
+                    </div>
+                    <div class="school-info-item">
+                        <span class="school-info-label">Address:</span>
+                        <span>P.O: Habra, Dist: North 24 pgs</span>
+                    </div>
+                </div>
+                
+                <form id="idCardForm">
+                    <div class="mb-3">
+                        <label class="form-label">School Logo</label>
+                        <div class="logo-upload">
+                            <button type="button" class="logo-upload-btn w-100">
+                                <i class="fas fa-upload me-2"></i>Upload School Logo
+                            </button>
+                            <input type="file" id="schoolLogo" accept="image/*">
+                        </div>
+                        <div class="preview-text">Square logo recommended</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="studentName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="studentName" placeholder="Enter student's full name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="studentClass" class="form-label">Class</label>
+                            <input type="text" class="form-control" id="studentClass" placeholder="Enter class" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="studentDob" class="form-label">Date of Birth</label>
+                            <input type="text" class="form-control" id="studentDob" placeholder="DD/MM/YYYY" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="studentBlood" class="form-label">Blood Group</label>
+                            <input type="text" class="form-control" id="studentBlood" placeholder="Enter blood group">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="fatherName" class="form-label">Guardian's Name</label>
+                        <input type="text" class="form-control" id="fatherName" placeholder="Enter guardian's name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="guardianPhone" class="form-label">Guardian's Phone Number</label>
+                        <input type="text" class="form-control" id="guardianPhone" placeholder="Enter phone number" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Student Photo</label>
+                            <div class="photo-upload">
+                                <button type="button" class="photo-upload-btn w-100">
+                                    <i class="fas fa-camera me-2"></i>Upload Photo
+                                </button>
+                                <input type="file" id="studentPhoto" accept="image/*">
+                            </div>
+                            <div class="preview-text">1"×1" size recommended</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Signature Upload</label>
+                            <div class="signature-upload">
+                                <button type="button" class="signature-upload-btn w-100">
+                                    <i class="fas fa-signature me-2"></i>Upload Signature
+                                </button>
+                                <input type="file" id="signatureUpload" accept="image/*">
+                            </div>
+                            <div class="preview-text">Headmaster/Teacher signature</div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">Generate ID Card</button>
+                </form>
+            </div>
+            
+            <div class="preview-container">
+                <div class="id-card">
+                    <div class="id-card-content">
+                        <div class="id-header">
+                            <div class="school-logo-name">
+                                <div class="school-logo" id="logoPreview">HHS</div>
+                                <div class="school-info">
+                                    <div class="school-name">Habra High School (H.S.)</div>
+                                    <div class="school-address">P.O: Habra, Dist: North 24 pgs</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="id-body">
+                            <div class="id-left">
+                                <div class="student-photo" id="photoPreview">
+                                    <i class="fas fa-user text-muted"></i>
+                                </div>
+                            </div>
+                            <div class="id-right">
+                                <div class="student-name" id="namePreview">Student Name</div>
+                                <div class="student-details">
+                                    <span class="detail-label">Class:</span>
+                                    <span id="classPreview">---</span>
+                                </div>
+                                <div class="student-details">
+                                    <span class="detail-label">DOB:</span>
+                                    <span id="dobPreview">--/--/----</span>
+                                </div>
+                                <div class="student-details">
+                                    <span class="detail-label">Blood:</span>
+                                    <span id="bloodPreview">---</span>
+                                </div>
+                                <div class="student-details">
+                                    <span class="detail-label">Guardian:</span>
+                                    <span id="fatherPreview">Guardian's Name</span>
+                                </div>
+                                <div class="student-details">
+                                    <span class="detail-label">Phone:</span>
+                                    <span id="phonePreview">+--- --------</span>
+                                </div>
+                                
+                                <div class="signature-container">
+                                    <div class="signature-placeholder" id="signaturePreview"></div>
+                                    <div class="hm-text">Signature of H.M.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="downloadBtn" class="btn btn-success download-btn" disabled>
+                    <i class="fas fa-download me-2"></i>Download ID Card
+                </button>
+                <button id="printBtn" class="btn btn-info download-btn">
+                    <i class="fas fa-print me-2"></i>Print ID Card
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Set fixed school information
+            const fixedSchoolName = "Habra High School (H.S.)";
+            const fixedSchoolAddress = "P.O: Habra, Dist: North 24 pgs";
+            
+            // Initialize school info display
+            $('#logoPreview').text("HHS"); // Initials for Habra High School
+            
+            // Handle school logo upload
+            $('#schoolLogo').change(function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        $('#logoPreview').html(`<img src="${event.target.result}" alt="School Logo">`);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Handle photo upload
+            $('#studentPhoto').change(function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        $('#photoPreview').html(`<img src="${event.target.result}" alt="Student Photo">`);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Handle signature upload
+            $('#signatureUpload').change(function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        $('#signaturePreview').html(`<img src="${event.target.result}" alt="Signature">`);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Handle form submission
+            $('#idCardForm').submit(function(e) {
+                e.preventDefault();
+                
+                // Update all fields in the preview
+                $('#namePreview').text($('#studentName').val() || 'Student Name');
+                $('#classPreview').text($('#studentClass').val() || '---');
+                $('#dobPreview').text($('#studentDob').val() || '--/--/----');
+                $('#bloodPreview').text($('#studentBlood').val() || '---');
+                $('#fatherPreview').text($('#fatherName').val() || 'Guardian\'s Name');
+                $('#phonePreview').text($('#guardianPhone').val() || '+--- --------');
+                
+                // Enable download button
+                $('#downloadBtn').prop('disabled', false);
+                
+                // Show success message
+                alert('ID Card generated successfully!');
+            });
+            
+            // Handle download button click
+            $('#downloadBtn').click(function() {
+                const element = $('.id-card')[0];
+                
+                html2canvas(element, {
+                    scale: 3, // Higher scale for better quality
+                    logging: false,
+                    useCORS: true
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'student-id-card.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            });
+            
+            // Handle print button click
+            $('#printBtn').click(function() {
+                const originalContent = $('body').html();
+                const printContent = $('.id-card').clone();
+                
+                $('body').empty().append(printContent);
+                window.print();
+                $('body').html(originalContent);
+            });
+        });
+    </script>
+</body>
+</html>
